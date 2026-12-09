@@ -1,0 +1,7 @@
+- Microcontroller: ESP32 (Cheap, built-in Wi-Fi, plenty of GPIO pins).
+- Queue Sensor: VL53L0X Time-of-Flight (ToF) Laser Sensor. Reason: More accurate than ultrasonic (HC-SR04) for counting people in a narrow queue lane, and unaffected by ambient light.
+- Turnstile Sensor: Simple IR Obstacle Avoidance Sensor (to detect when the flap actually opens/closes).
+- Communication Protocol: MQTT (via Eclipse Mosquitto). Reason: Lightweight, perfect for IoT, low bandwidth.
+- Cloud Provider: AWS Free Tier (IoT Core for device shadow, Lambda for processing, DynamoDB or Timestream for data).
+- Backend Language: Python (for the routing algorithm and Lambda functions).
+- Frontend: Streamlit (Python) or Grafana. Reason: Fast to build a real-time dashboard without spending weeks on React CSS.
