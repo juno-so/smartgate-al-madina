@@ -1,0 +1,67 @@
+{
+  "contract_version": "1.0.0",
+  "mqtt": {
+    "telemetry_topic": "stadium/al_madina/{cluster}/{gate_id}/telemetry",
+    "command_topic": "stadium/al_madina/{cluster}/{gate_id}/command",
+    "status_topic": "stadium/al_madina/{cluster}/{gate_id}/status",
+    "qos": 1,
+    "cadence_seconds": 5,
+    "telemetry_example": {
+      "gate_id": "gate_n1",
+      "cluster": "N",
+      "timestamp": 1765200000,
+      "queue_length_cm": 140,
+      "queue_people_est": 18,
+      "people_passed_last_min": 38,
+      "turnstile_status": "operational",
+      "screening_status": "operational",
+      "battery_voltage": 4.2,
+      "rssi": -61,
+      "firmware_version": "0.1.0"
+    }
+  },
+  "rest": {
+    "route_endpoint": "GET /route?section=101&row=12&accessible=false",
+    "route_response_example": {
+      "ticket": { "section": "101", "row": 12, "accessible": false },
+      "recommended_gate": "gate_n2",
+      "gate_label": "Gate N2 — Tribune Nord (Upper)",
+      "estimated_wait_seconds": 95,
+      "walk_effort_w": 107.5,
+      "walk_note": "Upper tier — 9 m stair climb",
+      "alternatives": [
+        { "gate_id": "gate_n1", "estimated_wait_seconds": 210 },
+        { "gate_id": "gate_n3", "estimated_wait_seconds": 130 }
+      ],
+      "reason": "gate_n1 wait exceeds threshold; gate_n2 offers lowest combined cost",
+      "valid_until": 1765200180,
+      "confidence": 0.85
+    },
+    "state_endpoint": "GET /state",
+    "state_response_example": {
+      "event_id": "wc2030_group_rabat_01",
+      "generated_at": 1765200000,
+      "mode": "dynamic",
+      "gates": [
+        {
+          "gate_id": "gate_n1",
+          "cluster": "N",
+          "serves": ["section_101", "section_102", "section_103"],
+          "level": "lower",
+          "access_type": "accessible_swing",
+          "accessible": true,
+          "base_weight_w": 65.0,
+          "raw_distance_m": 65,
+          "elevation_gain_m": 0,
+          "queue_people_est": 18,
+          "service_rate_per_min": 38,
+          "estimated_wait_seconds": 28,
+          "status": "operational",
+          "last_seen": 1765199998,
+          "assigned_last_5min": 24
+        }
+      ],
+      "alerts": []
+    }
+  }
+}

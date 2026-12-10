@@ -1,0 +1,23 @@
+# Secrets & AWS IoT Certificates
+secrets.h
+*.pem
+*.key
+*.crt
+*.p12
+.env
+.env.*
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# PlatformIO / Arduino
+.pio/
+.vscode/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
